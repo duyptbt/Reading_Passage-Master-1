@@ -1807,6 +1807,18 @@ export default function App() {
                 </button>
 
                 <button
+                  onClick={() => setActiveTab("quiz")}
+                  className={`flex-1 min-w-[110px] flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                    activeTab === "quiz"
+                      ? "bg-brand-primary text-brand-bg shadow-sm"
+                      : "text-brand-muted hover:text-brand-dark hover:bg-brand-border/40"
+                  }`}
+                >
+                  <HelpCircle className="w-4 h-4 shrink-0" />
+                  Word Quiz
+                </button>
+
+                <button
                   onClick={() => setActiveTab("practice")}
                   className={`flex-1 min-w-[110px] flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
                     activeTab === "practice"
@@ -1816,18 +1828,6 @@ export default function App() {
                 >
                   <GraduationCap className="w-4 h-4 shrink-0" />
                   Exam Prep
-                </button>
-
-                <button
-                  onClick={() => setActiveTab("quiz")}
-                  className={`flex-1 min-w-[110px] flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                    activeTab === "quiz"
-                      ? "bg-brand-primary text-brand-bg shadow-sm"
-                      : "text-brand-muted hover:text-brand-dark hover:bg-brand-border/40"
-                  }`}
-                >
-                  <HelpCircle className="w-4 h-4 shrink-0" />
-                  Quiz
                 </button>
               </div>
 
@@ -2024,6 +2024,16 @@ export default function App() {
 
 
 
+                {/* TAB 3: Interactive Vocabulary Quiz */}
+                {activeTab === "quiz" && (
+                  <div className="flex flex-col flex-1 animate-fadeIn">
+                    <VocabQuiz
+                      vocabList={analysis.vocab}
+                      speakWord={speakWord}
+                    />
+                  </div>
+                )}
+
                 {/* TAB 4: Interactive Exam Practice */}
                 {activeTab === "practice" && (
                   <div className="flex flex-col flex-1 animate-fadeIn">
@@ -2031,16 +2041,6 @@ export default function App() {
                       ieltsQuestions={analysis.ieltsQuestions}
                       vstepToeflQuestions={analysis.vstepToeflQuestions}
                       geQuestions={analysis.geQuestions}
-                    />
-                  </div>
-                )}
-
-                {/* TAB 5: Interactive Vocabulary Quiz */}
-                {activeTab === "quiz" && (
-                  <div className="flex flex-col flex-1 animate-fadeIn">
-                    <VocabQuiz
-                      vocabList={analysis.vocab}
-                      speakWord={speakWord}
                     />
                   </div>
                 )}

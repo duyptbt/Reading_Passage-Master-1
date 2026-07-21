@@ -13,17 +13,17 @@ interface ExamPracticeProps {
 }
 
 export default function ExamPractice({ ieltsQuestions = [], vstepToeflQuestions = [], geQuestions = [] }: ExamPracticeProps) {
-  const [activeSet, setActiveSet] = useState<"ielts" | "vstep" | "ge">("ielts");
+  const [activeSet, setActiveSet] = useState<"ielts" | "vstep" | "ge">("ge");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
   const [activeQuestionIdx, setActiveQuestionIdx] = useState<number>(0);
   const [textInputVal, setTextInputVal] = useState("");
 
-  const currentQuestions = activeSet === "ielts" 
-    ? ieltsQuestions 
-    : activeSet === "vstep" 
-      ? vstepToeflQuestions 
-      : geQuestions;
+  const currentQuestions = activeSet === "ge" 
+    ? geQuestions 
+    : activeSet === "ielts" 
+      ? ieltsQuestions 
+      : vstepToeflQuestions;
   const currentQuestion = currentQuestions[activeQuestionIdx];
 
   const handleSelectOption = (questionId: string, option: string) => {
@@ -86,6 +86,17 @@ export default function ExamPractice({ ieltsQuestions = [], vstepToeflQuestions 
       {/* Set Selector Toggle */}
       <div className="flex bg-brand-panel p-1.5 rounded-xl border border-brand-border shrink-0">
         <button
+          onClick={() => handleSetChange("ge")}
+          className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+            activeSet === "ge"
+              ? "bg-brand-primary text-brand-bg shadow-xs"
+              : "text-brand-muted hover:text-brand-dark hover:bg-brand-border/30"
+          }`}
+        >
+          <BookOpen className="w-4 h-4" />
+          GE Set
+        </button>
+        <button
           onClick={() => handleSetChange("ielts")}
           className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
             activeSet === "ielts"
@@ -106,17 +117,6 @@ export default function ExamPractice({ ieltsQuestions = [], vstepToeflQuestions 
         >
           <Sparkles className="w-4 h-4" />
           VSTEP / TOEFL Set
-        </button>
-        <button
-          onClick={() => handleSetChange("ge")}
-          className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-            activeSet === "ge"
-              ? "bg-brand-primary text-brand-bg shadow-xs"
-              : "text-brand-muted hover:text-brand-dark hover:bg-brand-border/30"
-          }`}
-        >
-          <BookOpen className="w-4 h-4" />
-          GE Set
         </button>
       </div>
 
